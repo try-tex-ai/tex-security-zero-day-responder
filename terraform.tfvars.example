@@ -1,0 +1,29 @@
+# Start with the sample: Harbor, an invented shop, is seeded under
+# sample/ in the knowledge base. Set it to false once systems lists yours.
+sample = true
+
+# What you run. The agent matches each briefing against these, and the
+# curator keeps them current from what sessions find.
+systems = [
+  {
+    name  = "billing-api"
+    owner = "Payments (#payments-oncall)"
+    where = "AWS ECS us-east-1, internet-facing"
+    runs  = ["Ruby 3.3.10", "Rails 8.0.2", "PostgreSQL 17.4"]
+  },
+]
+
+# Public GitHub repositories whose Dockerfiles and lockfiles the agent
+# reads for the versions they pin.
+# repos = ["acme/billing-api"]
+
+# Start a check on each new Cloudflare Radar Zero Wire briefing.
+# watch_zero_wire = true
+
+# Mentions of Tex in this Slack channel, by members of your Tex org, start
+# a check, answered in the thread. Install Tex's Slack app in Settings,
+# Slack, and /invite it.
+# slack_channel = "C0123ABCD"
+
+# Members of your Tex org emailed when a check finishes.
+# notify_email = ["security@example.com"]

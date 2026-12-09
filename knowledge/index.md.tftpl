@@ -1,0 +1,34 @@
+# Security knowledge base
+
+What the zero-day-responder agent reads first. The curator keeps it.
+
+## Systems
+
+[systems/README.md](systems/README.md) says what a system page holds.
+
+%{ for s in systems ~}
+- [${s.name}](systems/${s.name}.md): ${length(s.runs) > 0 ? join(", ", s.runs) : "versions not known yet"}. Owner: ${s.owner}.
+%{ endfor ~}
+%{ if length(systems) == 0 ~}
+None yet: list yours in the `systems` variable, or tell the agent what you run.
+%{ endif ~}
+%{ if length(repos) > 0 ~}
+
+## Repositories checked
+
+%{ for r in repos ~}
+- [${r}](https://github.com/${r})
+%{ endfor ~}
+%{ endif ~}
+%{ if sample ~}
+
+## Sample
+
+[sample/README.md](sample/README.md): Harbor, an invented shop for
+trying the agent. Not our systems.
+%{ endif ~}
+
+## Briefings
+
+[briefings/README.md](briefings/README.md) says how a briefing is filed.
+None checked yet.

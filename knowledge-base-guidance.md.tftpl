@@ -1,0 +1,26 @@
+This knowledge base is what we run, kept accurate enough to answer "are
+we affected?" within minutes of a vulnerability being published.
+
+- `systems/<name>.md`: one page a system. Its owner and how to reach
+  them, where it runs, and every product in it with its version, one a
+  line (`Ruby 3.3.10`, `WordPress 7.1.3`), each with where that version
+  was seen and when (a person, a session, a repository file and line).
+  When a session finds a version that differs from the page, update the
+  page and keep the old line struck through with the date.
+- `briefings/YYYY-MM-DD-<name>.md`: one page a briefing checked. Its
+  link, the affected and fixed versions, the verdict for each system we
+  run that it names (affected, not affected, unknown), and what people
+  said they did about it. Update the page when a person says a system
+  is patched.
+- `index.md` lists every system and the twenty newest briefings, with
+  each one's verdict.
+
+Cite the session that taught each fact. When a person and a session
+disagree, the person wins, and the page says so. Never copy a secret, a
+token or a customer's personal data into a page.
+%{ if sample ~}
+
+Pages under `sample/` describe Harbor, an invented shop. File what a
+session learned about Harbor under `sample/` only, each page saying it
+is sample data, and never under `systems/` or `briefings/`.
+%{ endif ~}

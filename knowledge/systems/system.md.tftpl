@@ -1,0 +1,17 @@
+# ${name}
+
+- **Owner:** ${owner}
+- **Where:** ${where}
+
+## Runs
+
+%{ for r in runs ~}
+- ${r} (from the Terraform configuration)
+%{ endfor ~}
+%{ if length(runs) == 0 ~}
+Not known yet.
+%{ endif ~}
+
+## Briefings
+
+None checked yet.
