@@ -29,7 +29,7 @@
   baselined, so the briefings already listed when you apply start
   nothing. Zero Wire publishes a few a week.
 - **Spend.** At most 20 sessions a day and 1.5M tokens a session
-  (`budget` in `main.tf`). The curator spends at most 2M tokens a day.
+  (`budget` in `main.tf`). The curator spends at most 2.5M tokens a day.
 - **The sample.** With `sample = true`, Harbor's invented systems are
   seeded under `sample/`, the agent says when an answer rests on them,
   and the curator is told to file what it learns about Harbor under

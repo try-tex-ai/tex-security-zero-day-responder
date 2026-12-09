@@ -31,7 +31,7 @@ resource "tex_knowledge_base" "security" {
 
   curator {
     model          = var.curator_model
-    tokens_per_day = 2000000
+    tokens_per_day = 2500000
   }
 
   # Starting pages. Once the curator or a person changes one, it is
