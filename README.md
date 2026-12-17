@@ -57,7 +57,29 @@ seeds. Then set:
 
 ## Sample
 
-SAMPLE: a real check of a Zero Wire briefing against Harbor goes here.
+The agent's answer to the message above, from a real run on 2026-12-17
+with `sample = true`. The briefing is real and was the newest that day;
+Harbor's systems are invented. […] marks what we cut.
+
+> These are sample systems (Harbor): the knowledge base lists none of ours yet, so add your real systems to `systems/` before relying on this check.
+>
+> **Affected**: Microsoft IIS Forms authentication bypass, CVE-2026-105519. https://radar.cloudflare.com/zero-wire/microsoft-iis-forms-authentication-bypass
+>
+> **What it is:** With one crafted request and no login, an attacker can get past the access restrictions of IIS apps that use ASP.NET Forms authentication; at worst they can run code. It is being exploited and is on CISA's Known Exploited Vulnerabilities list. The fix is Microsoft's 10 Dec 2026 out-of-band update (KB5143584 on Windows Server 2022) plus the latest .NET Framework update. Microsoft says no workaround replaces the update (briefing).
+>
+> **Our systems**
+> ```text
+> billing-legacy  AFFECTED  IIS 10 + ASP.NET Web Forms on Windows Server 2022, last updated 2026-11-10, before the 2026-12-10 fix; VPN only   owner: Finance engineering (#fin-eng)   (sample/systems/billing-legacy.md)
+> storefront      NOT       no IIS (Ruby/Puma on ECS)                 (sample/systems/storefront.md)
+> marketing-site  NOT       no IIS (nginx/PHP)                        (sample/systems/marketing-site.md)
+> label-printer   NOT       no IIS (Node.js)                          (sample/systems/label-printer.md)
+> ```
+> […]
+>
+> **Do next: billing-legacy** (tell #fin-eng)
+> 1. On both VMs, install KB5143584 and the latest .NET Framework security update (8 Dec 2026, which fixes CVE-2026-142748). Then restart: Microsoft says the server is not protected until the restart is done.
+> 2. Being reachable only over the VPN lowers the risk but does not remove it, since the flaw is exploited. Until the update is in, review the security controls in front of it, as Microsoft advises.
+> 3. Look for signs of compromise: Defender detections `Exploit:Win32/IISMemLeak.BT` and "Possible IIS web shell". If ASP.NET machine keys may have been exposed, rotate them following Microsoft's guidance, because attackers can use stolen keys to keep access after the update.
 
 ## How it works
 
