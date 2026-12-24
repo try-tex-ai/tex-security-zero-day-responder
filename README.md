@@ -14,6 +14,9 @@ Terraform.
 ## Try it on the sample
 
 You need a Tex org and [Terraform](https://developer.hashicorp.com/terraform/install) 1.11 or later.
+To run an agent, the org also needs credit (Settings, Billing, from $5).
+Model tokens can go on your own API key instead (Settings, Model keys), but
+run minutes still use credit.
 
 1. In Tex, as an admin, open Settings, API tokens, and make a token.
 2. Apply it as it is. `sample = true` seeds Harbor, an invented shop, as
